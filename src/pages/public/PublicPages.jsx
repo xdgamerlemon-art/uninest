@@ -7,12 +7,15 @@ import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { Link } from 'react-router-dom';
+import { useTheme } from '@mui/material/styles';
 import { useApp } from '../../context/AppContext';
 
 const iconMap = { School: SchoolRoundedIcon, Work: WorkRoundedIcon, Favorite: FavoriteRoundedIcon, Groups: GroupsRoundedIcon };
 
 export function LandingPage() {
   const { data } = useApp();
+  const theme = useTheme();
+  const darkMode = theme.palette.mode === 'dark';
   const approved = data.reviews.filter((review) => review.status === 'Approved');
   const stats = [
     [data.users.filter((user) => user.role === 'student').length, 'Registered students'],
@@ -56,10 +59,23 @@ export function LandingPage() {
         </Box>
         <Box sx={{ mb: 10 }}>
           <Typography variant="h3" sx={{ textAlign: 'center', fontSize: { xs: 32, md: 42 }, mb: 4 }}>How it works</Typography>
-          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2,1fr)', md: 'repeat(4,1fr)' }, gap: 3 }}>{[['01','Find','Discover a service or opportunity.'],['02','Connect','Use clear details to get started.'],['03','Participate','Join activities and make progress.'],['04','Share','Leave feedback for the community.']].map(([n,t,d]) => <Box key={n}><Typography color="primary.main" fontWeight={900}>{n}</Typography><Typography variant="h6" mt={1}>{t}</Typography><Typography color="text.secondary" mt={1}>{d}</Typography></Box>)}</Box>
+          <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2,1fr)', md: 'repeat(4,1fr)' }, gap: 2.5 }}>
+            {[['01','Find','Discover a service or opportunity.'],['02','Connect','Use clear details to get started.'],['03','Participate','Join activities and make progress.'],['04','Share','Leave feedback for the community.']].map(([number,title,description],index) => (
+              <Card key={number} variant="outlined" sx={{ position: 'relative', height: '100%', borderRadius: 4, overflow: 'hidden' }}>
+                <CardContent sx={{ p: { xs: 3, md: 3.25 }, height: '100%' }}>
+                  <Box sx={{ width: 48, height: 48, mb: 3, borderRadius: '50%', display: 'grid', placeItems: 'center', bgcolor: 'primary.main', color: 'white', boxShadow: '0 8px 20px rgba(49,87,213,.20)' }}>
+                    <Typography fontWeight={900} variant="body2">{number}</Typography>
+                  </Box>
+                  <Typography variant="h6" sx={{ mb: 1 }}>{title}</Typography>
+                  <Typography color="text.secondary" sx={{ lineHeight: 1.7 }}>{description}</Typography>
+                  {index < 3 && <Box sx={{ display: { xs: 'none', md: 'block' }, position: 'absolute', right: -14, top: 46, width: 28, height: 2, bgcolor: 'divider' }} />}
+                </CardContent>
+              </Card>
+            ))}
+          </Box>
         </Box>
         {approved.length > 0 && <Box sx={{ mb: 10 }}><Typography variant="h3" sx={{ textAlign: 'center', fontSize: { xs: 32, md: 42 }, mb: 4 }}>Loved by students</Typography><Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 3 }}>{approved.slice(0, 2).map((review) => { const user = data.users.find((item) => item.id === review.userId); return <Card key={review.id}><CardContent sx={{ p: 3 }}><Rating value={review.rating} readOnly /><Typography sx={{ my: 2, lineHeight: 1.7 }}>“{review.comment}”</Typography>        <Stack direction="row" sx={{alignItems:'center'}} spacing={1}><Avatar sx={{ bgcolor: 'primary.light', color: 'primary.main' }}>{user?.name?.[0] || 'S'}</Avatar><Box><Typography fontWeight={800}>{user?.name || 'Student'}</Typography><Typography variant="caption" color="text.secondary">UniNest community</Typography></Box></Stack></CardContent></Card>; })}</Box></Box>}
-        <Paper sx={{ p: { xs: 4, md: 6 }, textAlign: 'center', borderRadius: 5, background: 'linear-gradient(135deg,#EDF2FF,#F7F9FF)' }}><Typography variant="h3" sx={{ fontSize: { xs: 32, md: 42 } }}>Ready to feel more connected?</Typography><Typography color="text.secondary" sx={{ mt: 1, mb: 3 }}>Join your campus community in a few simple steps.</Typography><Button variant="contained" size="large" component={Link} to="/register">Create your account</Button></Paper>
+        <Paper sx={{ p: { xs: 4, md: 6 }, textAlign: 'center', borderRadius: 5, color: darkMode ? '#FFFFFF' : '#172033', bgcolor: darkMode ? '#18233A' : '#EDF2FF', border: '1px solid', borderColor: darkMode ? 'rgba(170,182,202,.18)' : 'rgba(49,87,213,.10)', backgroundImage: darkMode ? 'radial-gradient(circle at 50% 0%,rgba(108,99,255,.18),transparent 55%)' : 'linear-gradient(135deg,#EDF2FF,#F7F9FF)' }}><Typography variant="h3" sx={{ fontSize: { xs: 32, md: 42 }, color: 'inherit' }}>Ready to feel more connected?</Typography><Typography sx={{ mt: 1, mb: 3, color: darkMode ? '#AAB5CA' : '#758096' }}>Join your campus community in a few simple steps.</Typography><Button variant="contained" size="large" component={Link} to="/register">Create your account</Button></Paper>
       </Container>
     </>
   );
