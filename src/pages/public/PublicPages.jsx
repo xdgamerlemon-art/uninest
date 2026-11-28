@@ -37,8 +37,10 @@ export function LandingPage() {
             <Paper sx={{ p: { xs: 2, md: 3 }, borderRadius: 5, bgcolor: '#3157D5', color: 'white', transform: { md: 'rotate(1deg)' }, boxShadow: '0 30px 70px rgba(49,87,213,.25)' }}>
               <Paper sx={{ p: 2, borderRadius: 3, bgcolor: 'background.paper', color: 'text.primary' }}>
                 <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}><Box><Typography variant="caption" color="text.secondary">GOOD MORNING</Typography><Typography fontWeight={800}>Your campus, today</Typography></Box><Avatar sx={{ bgcolor: 'secondary.main' }}>JL</Avatar></Stack>
-                <Box sx={{ mt: 2, p: 2.5, borderRadius: 3, background: 'linear-gradient(135deg,#EDF2FF,#F7F9FF)' }}>
-                  <Typography variant="body2" color="primary.main" fontWeight={800}>NEXT UP · 14:30</Typography><Typography variant="h6" mt={0.5}>Career mentoring</Typography><Typography variant="body2" color="text.secondary">Student Success Hub · Room 204</Typography>
+                <Box sx={{ mt: 2, p: 2.5, borderRadius: 3, bgcolor: darkMode ? '#22314F' : '#EDF2FF', border: '1px solid', borderColor: darkMode ? 'rgba(170,181,202,.18)' : 'rgba(49,87,213,.10)', backgroundImage: darkMode ? 'radial-gradient(circle at 100% 0%,rgba(108,99,255,.18),transparent 55%)' : 'linear-gradient(135deg,#EDF2FF,#F7F9FF)' }}>
+                  <Typography variant="body2" sx={{ color: darkMode ? '#AFC0FF' : 'primary.main' }} fontWeight={800}>NEXT UP · 14:30</Typography>
+                  <Typography variant="h6" mt={0.5} sx={{ color: darkMode ? '#FFFFFF' : '#172033' }}>Career mentoring</Typography>
+                  <Typography variant="body2" sx={{ color: darkMode ? '#C2CBDA' : '#758096' }}>Student Success Hub · Room 204</Typography>
                 </Box>
                 <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 1.5, mt: 2 }}>{[['4','Bookings'],['12','Services'],['86%','Complete']].map(([n,l]) => <Paper key={l} variant="outlined" sx={{ p: 1.5, textAlign: 'center' }}><Typography fontWeight={850} color="primary.main">{n}</Typography><Typography variant="caption" color="text.secondary">{l}</Typography></Paper>)}</Box>
               </Paper>
