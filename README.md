@@ -1,7 +1,5 @@
 # UniNest
 
-UniNest is a responsive React university community and student services platform with a public website, student workspace, and role-protected administrator console.
-
 ## Run locally
 
 ```bash
@@ -19,6 +17,7 @@ npm run build
 
 - Admin: `admin@uninest.com` / `Admin123!`
 - Student: `student@uninest.com` / `Student123!`
+<<<<<<< HEAD
 
 ## Main features
 
@@ -85,3 +84,5 @@ A student review starts with `Pending` status. Only reviews with `Approved` stat
 - `useNavigate` and route links handle login, logout and dashboard navigation.
 - Material UI provides the cards, dialogs, forms, tables and responsive navigation.
 - `useMemo` on the public services page avoids recalculating the filtered and sorted list unless its inputs change.
+=======
+>>>>>>> 4062a604f845a333dd2bfc8aafc8461f7393aa9e
