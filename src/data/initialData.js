@@ -21,8 +21,8 @@ export const initialData = {
     { id: 'm-2', userId: 'u-3', subject: 'Club society details', content: 'Where can I find the next robotics society meeting?', status: 'Pending', adminReply: '', createdAt: '2026-11-24T15:30:00.000Z' },
   ],
   reviews: [
-    { id: 'r-1', userId: 'u-student', rating: 5, comment: 'UniNest made finding tutoring incredibly easy. The experience felt personal and straightforward.', status: 'Approved', createdAt: '2026-11-18T11:00:00.000Z' },
-    { id: 'r-2', userId: 'u-3', rating: 5, comment: 'A polished and genuinely useful way to stay connected with everything happening on campus.', status: 'Approved', createdAt: '2026-11-20T10:00:00.000Z' },
+    { id: 'r-1', userId: 'u-student', rating: 5, comment: 'I found a tutoring session quickly and knew exactly what to expect. The booking details were easy to follow.', status: 'Approved', createdAt: '2026-11-18T11:00:00.000Z' },
+    { id: 'r-2', userId: 'u-3', rating: 5, comment: 'It is useful to see clubs and campus support in one place. I found the robotics meeting without having to ask around.', status: 'Approved', createdAt: '2026-11-20T10:00:00.000Z' },
   ],
   activities: [
     { id: 'a-1', action: 'Review approved', description: 'A community review was published.', createdAt: '2026-11-20T10:10:00.000Z' },

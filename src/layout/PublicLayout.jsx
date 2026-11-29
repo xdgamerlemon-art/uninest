@@ -58,11 +58,11 @@ export default function PublicLayout({ mode, toggleMode }) {
       <Box component="footer" sx={{ bgcolor: '#10182B', color: '#fff', mt: 10, py: 7 }}>
         <Container maxWidth="lg">
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '2fr 1fr 1fr' }, gap: 5 }}>
-            <Box><Brand /><Typography sx={{ color: '#AAB5CA', mt: 2, maxWidth: 380 }}>A calmer, more connected way to discover university services and opportunities.</Typography></Box>
+            <Box><Brand /><Typography sx={{ color: '#AAB5CA', mt: 2, maxWidth: 380 }}>Find university services, campus opportunities and student support in one place.</Typography></Box>
             <Box><Typography fontWeight={800} mb={1}>Explore</Typography>{links.slice(1).map(([label, path]) => <Typography key={path} component={RouterLink} to={path} sx={{ display: 'block', color: '#AAB5CA', textDecoration: 'none', mb: 1 }}>{label}</Typography>)}</Box>
             <Box><Typography fontWeight={800} mb={1}>Stay connected</Typography><Typography component="a" href="mailto:hello@uninest.edu" sx={{ color: '#AAB5CA', textDecoration: 'none' }}>hello@uninest.edu</Typography><Box sx={{ mt: 2 }}><IconButton component="a" href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" sx={{ color: '#AAB5CA' }}><InstagramIcon /></IconButton><IconButton component="a" href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn" sx={{ color: '#AAB5CA' }}><LinkedInIcon /></IconButton><IconButton component="a" href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" sx={{ color: '#AAB5CA' }}><GitHubIcon /></IconButton></Box></Box>
           </Box>
-          <Typography variant="body2" sx={{ color: '#7D8AA4', borderTop: '1px solid rgba(255,255,255,.08)', mt: 5, pt: 3 }}>© {COPYRIGHT_YEAR} UniNest. Built for brighter campus life.</Typography>
+          <Typography variant="body2" sx={{ color: '#7D8AA4', borderTop: '1px solid rgba(255,255,255,.08)', mt: 5, pt: 3 }}>© {COPYRIGHT_YEAR} UniNest. Helping students stay informed and involved.</Typography>
         </Container>
       </Box>
     </Box>
