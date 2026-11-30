@@ -17,13 +17,13 @@ function removeSession() {
   try {
     localStorage.removeItem(SESSION_KEY);
   } catch {
-    // Storage may be blocked by the browser.
+    
   }
 
   try {
     sessionStorage.removeItem(SESSION_KEY);
   } catch {
-    // Storage may be blocked by the browser.
+    
   }
 }
 
@@ -49,16 +49,21 @@ export function AuthProvider({ children }) {
       if (rememberThisSession) sessionStorage.removeItem(SESSION_KEY);
       else localStorage.removeItem(SESSION_KEY);
     } catch {
-      // Keep the authenticated state in memory if storage is unavailable.
+      
     }
   }, [user]);
 
   function login(email, password, remember = true) {
     const normalizedEmail = String(email || '').trim().toLowerCase();
-    const matchedUser = data.users.find(candidate =>
-      String(candidate.email || '').toLowerCase() === normalizedEmail
-      && candidate.password === password
-    );
+    let matchedUser = null;
+
+    for (const candidate of data.users) {
+      const candidateEmail = String(candidate.email || '').toLowerCase();
+      if (candidateEmail === normalizedEmail && candidate.password === password) {
+        matchedUser = candidate;
+        break;
+      }
+    }
 
     if (!matchedUser) {
       return {
@@ -73,7 +78,7 @@ export function AuthProvider({ children }) {
       const storage = remember ? localStorage : sessionStorage;
       storage.setItem(SESSION_KEY, JSON.stringify(matchedUser));
     } catch {
-      // Authentication can continue in memory.
+
     }
 
     setSessionUser(matchedUser);
@@ -115,7 +120,7 @@ export function AuthProvider({ children }) {
     try {
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(createdUser));
     } catch {
-      // Authentication can continue in memory.
+      
     }
 
     addActivity('New student joined', `${createdUser.name} created an account.`);
